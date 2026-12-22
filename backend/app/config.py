@@ -113,9 +113,23 @@ class Settings(BaseSettings):
         if not raw:
             return self.sqlite_fallback_url
         if raw.startswith("postgres://"):
-            return "postgresql+asyncpg://" + raw[len("postgres://") :]
-        if raw.startswith("postgresql://"):
-            return "postgresql+asyncpg://" + raw[len("postgresql://") :]
+            raw = "postgresql+asyncpg://" + raw[len("postgres://") :]
+        elif raw.startswith("postgresql://"):
+            raw = "postgresql+asyncpg://" + raw[len("postgresql://") :]
+        # asyncpg uses `ssl=require` instead of libpq's `sslmode=require`
+        if raw.startswith("postgresql+asyncpg://") and "?" in raw:
+            from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+
+            parsed = urlparse(raw)
+            params = []
+            for k, v in parse_qsl(parsed.query, keep_blank_values=True):
+                if k == "sslmode":
+                    params.append(("ssl", v))
+                elif k == "channel_binding":
+                    continue
+                else:
+                    params.append((k, v))
+            raw = urlunparse(parsed._replace(query=urlencode(params)))
         return raw
 
     @property
