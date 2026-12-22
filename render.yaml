@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: autonomous-research-analyst
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_URL
+        fromDatabase:
+          name: research-analyst-db
+          property: connectionString
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
+      - key: MAX_CONTEXT_TOKENS
+        value: "8192"
+      - key: MAX_OUTPUT_TOKENS
+        value: "1536"
+      - key: TOKEN_SAFETY_MARGIN
+        value: "512"
+      - key: SEARCH_PROVIDER
+        value: tavily
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: MAX_RESEARCH_ITERATIONS
+        value: "4"
+      - key: MAX_TOTAL_LLM_CALLS
+        value: "55"
+      - key: MAX_TOTAL_SEARCH_REQUESTS
+        value: "25"
+      - key: MAX_EXECUTION_TIME_SECONDS
+        value: "360"
+      - key: CORS_ORIGINS
+        sync: false
+
+databases:
+  - name: research-analyst-db
+    databaseName: research_analyst
+    user: research_user
+    plan: free

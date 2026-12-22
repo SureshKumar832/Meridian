@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-[#F6F6F3] text-[#121210] dark:bg-[#0D0D0D] dark:text-[#F2F2EE] transition-colors duration-150;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-[#E3E3DD] bg-white dark:border-[#262626] dark:bg-[#151515];
+  }
+
+  .panel-subtle {
+    @apply rounded-xl border border-[#E3E3DD]/80 bg-[#EFEFEB]/70 dark:border-[#242424] dark:bg-[#1A1A1A];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#121210] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#2A2A26] active:scale-[0.99] disabled:opacity-50 dark:bg-[#F2F2EE] dark:text-[#0D0D0D] dark:hover:bg-white transition-all;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#E5482B] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#CF3D22] active:scale-[0.99] disabled:opacity-50 dark:bg-[#F25C3E] dark:hover:bg-[#E5482B] transition-all;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-[#E3E3DD] bg-white px-3 py-1.5 text-[12.5px] font-medium text-[#3D3D38] hover:bg-[#EFEFEB] hover:text-[#121210] dark:border-[#2A2A2A] dark:bg-[#1A1A1A] dark:text-[#C8C8C0] dark:hover:bg-[#242424] dark:hover:text-[#F2F2EE] transition-colors;
+  }
+
+  .citation-pill {
+    @apply inline-flex items-center rounded border border-[#E5482B]/25 bg-[#E5482B]/[0.07] px-1.5 py-[1px] font-mono text-[10.5px] font-medium text-[#C8371C] hover:bg-[#E5482B]/15 dark:border-[#F25C3E]/30 dark:bg-[#F25C3E]/10 dark:text-[#FF856B] dark:hover:bg-[#F25C3E]/20 transition-colors cursor-pointer mx-0.5 align-baseline;
+  }
+
+  .kbd {
+    @apply inline-flex items-center rounded border border-[#E3E3DD] bg-[#F6F6F3] px-1.5 py-0.5 font-mono text-[10px] text-[#7A7A72] dark:border-[#303030] dark:bg-[#1F1F1F] dark:text-[#8E8E86];
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Minimal hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-[#D0D0C8] dark:bg-[#2E2E2E];
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-[#B5B5AC] dark:bg-[#404040];
+}
+
+/* Sharp editorial report typography */
+.report-prose {
+  @apply text-[15.5px] leading-[1.78] text-[#2F2F2B] dark:text-[#CECEC6];
+}
+.report-prose p {
+  @apply my-4;
+}
+.report-prose h3 {
+  @apply mt-8 mb-2.5 font-display text-[19px] font-semibold tracking-[-0.02em] text-[#121210] dark:text-[#F5F5F0];
+}
+.report-prose h4 {
+  @apply mt-6 mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#66665F] dark:text-[#9A9A92];
+}
+.report-prose ul {
+  @apply my-3.5 list-disc space-y-1.5 pl-5 marker:text-[#E5482B];
+}
+.report-prose ol {
+  @apply my-3.5 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-xs marker:text-[#66665F];
+}
+.report-prose strong {
+  @apply font-semibold text-[#121210] dark:text-white;
+}
+.report-prose blockquote {
+  @apply my-5 border-l-2 border-[#E5482B] pl-4 text-[15px] italic text-[#4A4A43] dark:border-[#F25C3E] dark:text-[#B8B8B0];
+}
+.report-prose table {
+  @apply my-6 w-full border-collapse overflow-hidden rounded-lg border border-[#E3E3DD] text-[13.5px] dark:border-[#2A2A2A];
+}
+.report-prose thead {
+  @apply bg-[#F6F6F3] text-left dark:bg-[#1C1C1C];
+}
+.report-prose th {
+  @apply border-b border-[#E3E3DD] px-3.5 py-2.5 text-[12px] font-semibold text-[#121210] dark:border-[#2A2A2A] dark:text-[#F2F2EE];
+}
+.report-prose td {
+  @apply border-b border-[#EFEFEB] px-3.5 py-2.5 align-top dark:border-[#222222];
+}
+.report-prose tr:last-child td {
+  @apply border-b-0;
+}
+.report-prose a {
+  @apply text-[#C8371C] underline decoration-[#E5482B]/35 underline-offset-2 hover:decoration-[#E5482B] dark:text-[#FF856B];
+}
+.report-prose code {
+  @apply rounded bg-[#EFEFEB] px-1.5 py-0.5 font-mono text-[12.5px] text-[#121210] dark:bg-[#222222] dark:text-[#F2F2EE];
+}
